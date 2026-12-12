@@ -1,0 +1,175 @@
+/* CH ARCHIVE — 100일 경제·VC 노트
+   하얀 바탕, 얇은 선, 활자만. 지면 이미지가 주인공이므로 나머지는 조용히. */
+
+:root{
+  --bg:#FAFAFA;
+  --card:#FFFFFF;
+  --ink:#1D1D1F;
+  --ink2:#6E6E73;
+  --ink3:#A1A1A6;
+  --line:#E6E6E8;
+  --line2:#F0F0F2;
+  --accent:#0F8A4A;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,
+         "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  word-break:keep-all;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ── 상단 바 ─────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:10;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:760px;margin:0 auto;padding:0 20px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{
+  font-family:"Times New Roman",Times,Georgia,"AppleMyungjo",serif;
+  font-size:14.5px;font-weight:700;letter-spacing:.14em;color:var(--ink);
+  white-space:nowrap;
+}
+.topnav{display:flex;align-items:center;gap:18px}
+.topnav a{
+  font-size:12.5px;color:var(--ink2);letter-spacing:-.01em;white-space:nowrap;
+  transition:color .15s;
+}
+.topnav a:hover{color:var(--ink)}
+
+/* ── 본문 폭 ─────────────────────────────── */
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 96px}
+
+/* ── 머리(진행) ──────────────────────────── */
+.hero{padding:56px 0 44px}
+.hero-kicker{
+  font-size:11px;font-weight:600;letter-spacing:.06em;
+  color:var(--ink3);margin:0;
+}
+.hero-day{
+  margin:12px 0 0;font-size:clamp(30px,6.4vw,46px);font-weight:700;
+  letter-spacing:-.03em;line-height:1.1;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.hero-day small{font-size:.42em;font-weight:600;color:var(--ink3);letter-spacing:0;margin-left:2px}
+.hero-bar{margin:20px 0 0;height:2px;background:var(--line);overflow:hidden}
+.hero-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.hero-meta{
+  margin:12px 0 0;display:flex;justify-content:space-between;gap:12px;
+  font-size:11.5px;letter-spacing:.02em;color:var(--ink3);font-variant-numeric:tabular-nums;
+}
+
+/* ── 글 목록 ─────────────────────────────── */
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:12px;border-bottom:1px solid var(--ink);
+}
+.sec-head h2{margin:0;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.sec-head span{font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+
+.list{margin:0;padding:0;list-style:none}
+.list li{border-bottom:1px solid var(--line)}
+.post-row{display:block;padding:26px 2px 28px;transition:opacity .15s}
+.post-row:hover{opacity:.62}
+.post-cat{
+  margin:0;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.01em;
+}
+.post-title{
+  margin:9px 0 0;font-size:21px;font-weight:700;line-height:1.42;
+  letter-spacing:-.02em;color:var(--ink);text-wrap:balance;
+}
+.post-meta{margin:12px 0 0;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+
+.empty{padding:44px 2px 52px;border-bottom:1px solid var(--line)}
+.empty p{margin:0;font-size:14px;color:var(--ink2)}
+.empty p + p{margin-top:6px;font-size:13px;color:var(--ink3)}
+
+/* ── 100일 현황 ──────────────────────────── */
+.progress{margin-top:76px}
+.grid{
+  margin-top:18px;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;
+}
+.cell{
+  position:relative;display:block;aspect-ratio:1/1;border-radius:2px;
+  background:var(--line2);border:1px solid transparent;
+}
+a.cell{background:var(--accent)}
+a.cell:hover::after{
+  content:"";position:absolute;inset:-3px;border:1px solid var(--ink);border-radius:3px;
+}
+.grid-cap{
+  margin-top:14px;display:flex;justify-content:space-between;gap:12px;
+  font-size:11px;letter-spacing:.02em;color:var(--ink3);font-variant-numeric:tabular-nums;
+}
+
+/* ── 글 한 편 ────────────────────────────── */
+.article{padding:52px 0 0}
+.article-cat{margin:0;font-size:12.5px;font-weight:600;color:var(--accent)}
+.article-title{
+  margin:14px 0 0;font-size:clamp(26px,4.6vw,36px);font-weight:700;
+  line-height:1.36;letter-spacing:-.025em;color:var(--ink);text-wrap:balance;
+}
+.article-meta{
+  margin:20px 0 0;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums;
+}
+.article-rule{height:1px;background:var(--line);margin:30px 0 0}
+
+.pages{margin:36px 0 0;display:grid;gap:28px}
+.pages figure{margin:0}
+.pages a{display:block}
+.pages img{
+  display:block;width:100%;height:auto;border-radius:2px;
+  background:var(--card);
+  box-shadow:0 1px 1px rgba(0,0,0,.04),0 6px 22px rgba(0,0,0,.055);
+}
+
+.article-foot{
+  margin:56px 0 0;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  font-size:12.5px;color:var(--ink2);
+}
+.article-foot a{color:var(--ink2)}
+.article-foot a:hover{color:var(--ink)}
+.article-foot .day{font-size:11.5px;color:var(--ink3);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+/* ── 꼬리 ────────────────────────────────── */
+.foot{
+  max-width:760px;margin:0 auto;padding:28px 20px 84px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--ink3);letter-spacing:.02em;
+}
+.foot .mark{font-weight:700;letter-spacing:.16em;color:var(--ink2)}
+
+/* ── 좁은 화면 ───────────────────────────── */
+@media (max-width:560px){
+  .topnav{gap:14px}
+  .topnav a{font-size:12px}
+  .hero{padding:40px 0 34px}
+  .post-title{font-size:18.5px}
+  .article{padding:38px 0 0}
+  .pages{gap:18px}
+  .grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E0E10;--card:#161618;--ink:#F2F2F4;--ink2:#A6A6AC;--ink3:#77777D;
+    --line:#26262A;--line2:#1D1D20;--accent:#3DD68C;
+  }
+  .topbar{background:rgba(14,14,16,.86)}
+  .pages img{box-shadow:0 1px 1px rgba(0,0,0,.4),0 6px 22px rgba(0,0,0,.5)}
+}
