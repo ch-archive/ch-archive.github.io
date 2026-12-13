@@ -23,7 +23,7 @@ TAGLINE = "100일 경제·VC 노트"
 ACCOUNT = "@ch-archive"
 SITE = "https://ch-archive.github.io"
 TOTAL = 100
-START = "2026-12-13"
+START = "2026-12-14"
 DOW = ["월", "화", "수", "목", "금", "토", "일"]
 
 REPO = Path(__file__).resolve().parent.parent

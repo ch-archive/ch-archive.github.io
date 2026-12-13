@@ -24,7 +24,7 @@ from pathlib import Path
 
 APP_ID = "371ef70b-4442-4749-9ff5-d475b8646c65"
 HOST = "http://mini-app.test/"
-START = "2026-12-13"          # 1일차
+START = "2026-12-14"          # 1일차
 TOTAL = 100
 
 REPO = Path(__file__).resolve().parent.parent
