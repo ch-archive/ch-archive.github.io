@@ -18,7 +18,7 @@ import sys
 from datetime import date as Date, timedelta
 from pathlib import Path
 
-MASTHEAD = "CH ARCHIVE"
+MASTHEAD = "THE CHAE FINANCIAL TIMES"
 TAGLINE = "100일 경제·VC 노트"
 ACCOUNT = "@ch-archive"
 SITE = "https://ch-archive.github.io"
